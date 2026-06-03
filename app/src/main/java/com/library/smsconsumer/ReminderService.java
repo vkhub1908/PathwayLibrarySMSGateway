@@ -76,7 +76,7 @@ public class ReminderService extends Service {
 
                 log("Sending to " + name + " (" + mobile + ")", "info");
                 try {
-                    SmsHelper.sendSms(this, "+919079747314", message);
+                    SmsHelper.sendSms(this, "+91" + mobile, message);
                     log("✓ SMS sent to " + name, "success");
                 } catch (Exception e) {
                     log("✗ Failed for " + name + ": " + e.getMessage(), "error");
@@ -165,11 +165,12 @@ public class ReminderService extends Service {
     }
 
     private String buildMessage(String name, String seat, String shift) {
-        return "Hi " + name + "!\n\n" +
-                "Just a quick heads-up from Pathway Library. Your seat " + seat +
-                " (" + shift + " shift) is up for renewal in 3 days. " +
-                "To make sure you keep your preferred spot locked in, kindly renew your plan on your next visit.\n\n" +
-                "See you soon,\nPathway Library";
+        return "Greetings from Pathway Library!\n\n" +
+                "Dear " + name + ", your library seat " + seat +
+                " (" + shift + " shift) is expiring in 3 days. " +
+                "Kindly renew your plan at the earliest to retain your seat. " +
+                "Please note that once your plan expires, your seat may be reassigned.\n\n" +
+                "Thank you!\n— Pathway Library";
     }
 
     private void log(String message, String type) {
